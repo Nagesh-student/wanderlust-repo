@@ -5,24 +5,23 @@
 </div>
 
 <div class="card col-6 offset-2 listing-card">
-  <!-- ✅ FIXED IMAGE LINE -->
+
+  <!-- ✅ FIXED IMAGE -->
   <img 
-    src="<%= listing.image || 'https://via.placeholder.com/400' %>" 
+    src="<%= listing.image && listing.image.url ? listing.image.url : 'https://via.placeholder.com/400' %>" 
     class="card-img-top" 
     alt="listing_image" 
   />
 
   <div class="card-body">
     <p class="card-text">
-      <p class="card-text">
-        <i>Owned by - <%= listing.owner ? listing.owner.username : 'Unknown' %></i>
-      </p>
-
-      <p class="card-text"><%= listing.description %></p>
-      <p class="card-text">&#8377;<%= listing.price %></p>
-      <p class="card-text"><%= listing.location %></p>
-      <p class="card-text"><%= listing.country %></p>
+      <i>Owned by - <%= listing.owner ? listing.owner.username : 'Unknown' %></i>
     </p>
+
+    <p class="card-text"><%= listing.description %></p>
+    <p class="card-text">&#8377;<%= listing.price %></p>
+    <p class="card-text"><%= listing.location %></p>
+    <p class="card-text"><%= listing.country %></p>
   </div>
 </div>
 
@@ -30,7 +29,7 @@
 
 <div class="btns offset-2 mb-5">
   <a
-    class="btn add-btn btn-dark offset-3 edit-btn"
+    class="btn btn-dark offset-3"
     href="/listings/<%= listing._id %>/edit"
   >EDIT</a>
 
@@ -43,7 +42,7 @@
   <h4>Leave a Review</h4>
 
   <form
-    action="/listings/<%= listing.id %>/reviews"
+    action="/listings/<%= listing._id %>/reviews"
     method="POST"
     class="needs-validation"
     novalidate
@@ -60,16 +59,12 @@
     </div>
 
     <div>
-      <label for="comment" class="form-label">Comments</label>
+      <label class="form-label">Comments</label>
       <textarea
         name="review[comment]"
-        id="comment"
-        cols="30"
-        rows="5"
         class="form-control mb-3"
         required
       ></textarea>
-      <div class="invalid-feedback">Please add some comments for review</div>
     </div>
 
     <button class="btn btn-outline-dark mt-2 mb-3">Submit</button>
@@ -82,9 +77,6 @@
       <% for (review of listing.reviews) { %>
         <div class="card col-8 ms-3 mb-3">
           <div class="card-body">
-            <h5 class="card-title">User</h5>
-
-            <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
             <p class="card-text"><%= review.comment %></p>
 
             <form
@@ -96,7 +88,6 @@
           </div>
         </div>
       <% } %>
-
     </div>
   <% } %>
 </div>

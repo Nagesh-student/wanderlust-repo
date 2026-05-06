@@ -31,7 +31,10 @@ module.exports.createListing = async (req, res) => {
   const newListing = new Listing(req.body.listing);
 
   newListing.owner = req.user._id;
-  newListing.image = { url, filename };
+
+  if (url) {
+    newListing.image = { url, filename };
+  }
 
   await newListing.save();
 
